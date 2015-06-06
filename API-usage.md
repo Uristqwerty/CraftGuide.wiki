@@ -69,7 +69,7 @@ Example:
 
 
 ### The do-it-yourself way
-At a lower level, you can create your own objects that implement , then add them through RecipeGenerator's
+At a lower level, you can create your own objects that implement [CraftGuideRecipe](https://github.com/Uristqwerty/CraftGuide/blob/master/src/main/java/uristqwerty/CraftGuide/api/CraftGuideRecipe.java), then add them through RecipeGenerator's
 
 	public void addRecipe(CraftGuideRecipe recipe, ItemStack craftingType);
 
