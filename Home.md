@@ -1,1 +1,1 @@
-Welcome to the CraftGuide wiki!
+See [[API usage]]
