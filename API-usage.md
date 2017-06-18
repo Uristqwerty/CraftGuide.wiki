@@ -16,6 +16,8 @@ Typical usage:
 		{
 			try
 			{
+				// Use reflection here so that the JVM doesn't try (and fail) to load classes
+				// that depend on CraftGuide when it isn't present.
 				Class.forName("mymod.integration.craftguide.DoohickeyRecipes").newInstance();
 				Class.forName("mymod.integration.craftguide.AnotherThing").newInstance();
 			}
@@ -31,8 +33,37 @@ Typical usage:
 ## Adding recipes to display
 When CraftGuide builds its list of recipes to display, it first polls every api object that implements [RecipeProvider](https://github.com/Uristqwerty/CraftGuide/blob/master/src/main/java/uristqwerty/CraftGuide/api/RecipeProvider.java). The RecipeProvider can then add recipes through the [RecipeGenerator](https://github.com/Uristqwerty/CraftGuide/blob/master/src/main/java/uristqwerty/CraftGuide/api/RecipeGenerator.java) instance, implemented by CraftGuide, it is given.
 
-### The easy way
-Easiest to demonstrate, this method of providing recipes can be summarized in steps:
+### The new-and-improved, up-and-coming new way
+Experimental in late Minecraft 1.7.10 versions but hopefully stable past that, there is a new convenience layer that greatly simplifies layout.
+
+Functionally, it's very similar to the old manually-positioned way, described below, but everything is automatically aligned into columns so you don't need to fiddle with pixel coordinates. On top of that, it has convenience methods for dealing with both shaped and shapeless grids, so you just declare the grid's dimensions when creating the template, then when adding recipes you can just pass a List<> or array[]. For shapeless grids, you don't even have to match the length of the grid!
+
+Example:
+	class DoohickeyRecipes extends CraftGuideAPIObject implements RecipeProvider
+	{
+		@Override
+		public void generateRecipes(RecipeGenerator generator)
+		{
+			ItemStack doohickeyMachine = MyAPI.getBlockItem("doohickey");
+			
+			ConstructedRecipeTemplate template = generator.buildTemplate(doohickeyMachine)
+					.item().nextColumn(1)
+					.machineItem().nextColumn(1)
+					.outputItem().finishTemplate();
+			
+			for(DoohickeyRecipe recipe: MyAPI.getDoohickeyRecipes())
+			{
+				template.buildRecipe()
+						.item(recipe.getInput())
+						.item(doohickeyMachine)
+						.item(recipe.getOutput())
+						.addRecipe(generator);
+			}
+		}
+	}
+
+### The manually-positioned way
+Fairly easy to demonstrate, this method of providing recipes can be summarized in steps:
 
 * Layout the recipe, by creating an array of [Slot](https://github.com/Uristqwerty/CraftGuide/blob/master/src/main/java/uristqwerty/CraftGuide/api/Slot.java) objects.
 * Pass this array to the RecipeGenerator, plus an ItemStack to represent the type of recipe, getting back a [RecipeTemplate](https://github.com/Uristqwerty/CraftGuide/blob/master/src/main/java/uristqwerty/CraftGuide/api/RecipeTemplate.java)
