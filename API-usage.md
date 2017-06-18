@@ -39,6 +39,7 @@ Experimental in late Minecraft 1.7.10 versions but hopefully stable past that, t
 Functionally, it's very similar to the old manually-positioned way, described below, but everything is automatically aligned into columns so you don't need to fiddle with pixel coordinates. On top of that, it has convenience methods for dealing with both shaped and shapeless grids, so you just declare the grid's dimensions when creating the template, then when adding recipes you can just pass a List<> or array[]. For shapeless grids, you don't even have to match the length of the grid!
 
 Example:
+
 	class DoohickeyRecipes extends CraftGuideAPIObject implements RecipeProvider
 	{
 		@Override
