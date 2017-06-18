@@ -95,20 +95,20 @@ class DoohickeyRecipes extends CraftGuideAPIObject implements RecipeProvider
 		ItemStack doohickeyMachine = MyAPI.getBlockItem("doohickey");
 
 		ConstructedRecipeTemplate template = generator.buildTemplate(doohickeyMachine)
-				.item().liquid().nextColumn(1)
-				.machineItem().nextColumn(1)
-				.nextSlotType(TemplateBuilderSlotType.OUTPUT)
-				.item().chanceItem().finishTemplate();
+			.item().liquid().nextColumn(1)
+			.machineItem().nextColumn(1)
+			.nextSlotType(TemplateBuilderSlotType.OUTPUT)
+			.item().chanceItem().finishTemplate();
 			
 		for(DoohickeyRecipe recipe: MyAPI.getDoohickeyRecipes())
 		{
 			template.buildRecipe()
-					.item(recipe.getInputItem())
-					.liquid(recipe.getInputFluidStack())
-					.item(doohickeyMachine)
-					.item(recipe.getPrimaryOutput())
-					.chanceItem(recipe.getSecondaryOutput(), recipe.getSecondaryChance()
-					.addRecipe(generator);
+				.item(recipe.getInputItem())
+				.liquid(recipe.getInputFluidStack())
+				.item(doohickeyMachine)
+				.item(recipe.getPrimaryOutput())
+				.chanceItem(recipe.getSecondaryOutput(), recipe.getSecondaryChance()
+				.addRecipe(generator);
 		}
 	}
 }
