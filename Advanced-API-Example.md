@@ -1,3 +1,4 @@
+## A recipe containing fluids and output probability using the older Slot API
 Here is a modified version of the API usage example that demonstrates more of the slot types provided by the API.
 
 ```java
@@ -35,7 +36,7 @@ class DoohickeyRecipes extends CraftGuideAPIObject implements RecipeProvider
 }
 ```
 
-## a 4x4 vanilla-style crafting recipe with the builder API
+## A 4x4 vanilla-style crafting recipe with the Builder API
 
 ```java
 class DoohickeyRecipes extends CraftGuideAPIObject implements RecipeProvider
@@ -78,6 +79,36 @@ class DoohickeyRecipes extends CraftGuideAPIObject implements RecipeProvider
 					.item(crafting)
 					.addRecipe(generator);
 			}
+		}
+	}
+}
+```
+
+## The recipe containing fluids and output probability converted to the newer Builder API
+
+```java
+class DoohickeyRecipes extends CraftGuideAPIObject implements RecipeProvider
+{
+	@Override
+	public void generateRecipes(RecipeGenerator generator)
+	{
+		ItemStack doohickeyMachine = MyAPI.getBlockItem("doohickey");
+
+		ConstructedRecipeTemplate template = generator.buildTemplate(doohickeyMachine)
+				.item().liquid().nextColumn(1)
+				.machineItem().nextColumn(1)
+				.nextSlotType(TemplateBuilderSlotType.OUTPUT)
+				.item().chanceItem().finishTemplate();
+			
+		for(DoohickeyRecipe recipe: MyAPI.getDoohickeyRecipes())
+		{
+			template.buildRecipe()
+					.item(recipe.getInputItem())
+					.liquid(recipe.getInputFluidStack())
+					.item(doohickeyMachine)
+					.item(recipe.getPrimaryOutput())
+					.chanceItem(recipe.getSecondaryOutput(), recipe.getSecondaryChance()
+					.addRecipe(generator);
 		}
 	}
 }
