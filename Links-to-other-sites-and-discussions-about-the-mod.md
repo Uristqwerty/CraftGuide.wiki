@@ -7,7 +7,7 @@ With the Minecraft Forum going read-only soon, I want to at least leave a link o
 
 ## Source code
 * Github - https://github.com/Uristqwerty/CraftGuide
-*uristqwerty.ca - https://uristqwerty.ca/mods/craftguide/src/
+* uristqwerty.ca - https://uristqwerty.ca/mods/craftguide/src/
 
 ## Discussions
 * Minecraft Forum (soon to be read-only) - https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/1277913-craftguide-v1-7-1-1
